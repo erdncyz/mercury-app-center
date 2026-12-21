@@ -1429,7 +1429,8 @@ app.post('/api/forgot-password', async (req, res) => {
         writeJsonFile(usersFile, userData);
         
         // Send reset email
-        const resetUrl = `http://52.208.68.75/reset-password?token=${resetToken}`;
+        const baseUrl = process.env.BASE_URL || `${req.protocol}://${req.get('host')}`;
+        const resetUrl = `${baseUrl}/reset-password?token=${resetToken}`;
         const mailOptions = {
             from: process.env.EMAIL_USER,
             to: email,
